@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#1E2A4A" name="theme-color"/>
+<title>KVKK Aydınlatma Metni — AUZEF YBS Ders Notları ve Çalışma Portalı</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --paper: #F4F5F7;
+  --card: #FFFFFF;
+  --raise: #F8F9FB;
+  --gutter: #F4F7F9;
+  --ink: #1E2A44;
+  --ink-2: #4A5772;
+  --ink-3: #8A94A6;
+  --line: #E1E5EC;
+  --line-2: #EDF0F5;
+  --blue: #1E2A4A;
+  --blue-soft: #E8EDF7;
+  --ok: #0E7C58;
+  --ok-soft: #E4F4EE;
+  --ok-bd: #B2DECD;
+  --amber: #D2610E;
+  --amber-soft: #FCEDE0;
+  --shadow: 0 1px 3px rgba(30,42,68,.05), 0 8px 22px -16px rgba(30,42,68,.35);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+[data-theme="dark"] {
+  --paper: #151B26;
+  --card: #1D2431;
+  --raise: #232B3A;
+  --gutter: #1A222C;
+  --ink: #E4E9F2;
+  --ink-2: #A6B1C4;
+  --ink-3: #78849A;
+  --line: #2F3949;
+  --line-2: #27303E;
+  --blue: #8FB3E0;
+  --blue-soft: #232F42;
+  --ok: #5FC49C;
+  --ok-soft: #172B25;
+  --ok-bd: #2E4E43;
+  --amber: #E8933F;
+  --amber-soft: #2C2114;
+  --shadow: 0 1px 3px rgba(0,0,0,.3), 0 10px 28px -18px rgba(0,0,0,.75);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.hd {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.hd-in {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.brand:hover { text-decoration: none; }
+.brand-badge {
+  background: var(--blue);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  letter-spacing: .05em;
+}
+[data-theme="dark"] .brand-badge {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.brand i { font-style: normal; color: var(--amber); }
+.sp { flex: 1; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-link {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  transition: all .15s;
+}
+.nav-link:hover { color: var(--ink); background: var(--line-2); text-decoration: none; }
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+.btn-icon {
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  height: 38px;
+  padding: 0 10px;
+  flex: none;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-icon:hover { background: var(--raise); }
+
+.device-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 240px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  padding: 6px;
+  z-index: 100;
+}
+.device-menu.open { display: block; }
+.device-menu-head {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-3);
+  padding: 6px 10px 4px;
+}
+.device-opt {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.device-opt:hover { background: var(--gutter); }
+.device-opt.active { background: var(--blue-soft); color: var(--blue); }
+
+.wrap {
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 26px 18px 56px;
+}
+
+.back-row {
+  margin-bottom: 16px;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+}
+.back-btn:hover {
+  background: var(--raise);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.doc-hero {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 26px 26px 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.doc-eyebrow {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+.doc-hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3.6vw, 32px);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.doc-subtitle {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: var(--gutter);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.meta-pill.ok {
+  background: var(--ok-soft);
+  border-color: var(--ok-bd);
+  color: var(--ok);
+}
+
+.toc-box {
+  background: var(--raise);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 22px;
+}
+.toc-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+  margin: 0 0 10px;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 6px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.toc-grid a { color: var(--ink-2); }
+.toc-grid a:hover { color: var(--amber); }
+
+.legal-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.legal-card h2 {
+  margin: 0 0 12px;
+  font-size: 18.5px;
+  font-weight: 800;
+  color: var(--ink);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-2);
+}
+.legal-card h3 {
+  margin: 16px 0 8px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--blue);
+}
+.legal-card p {
+  margin: 0 0 10px;
+  color: var(--ink-2);
+}
+.legal-card p:last-child { margin-bottom: 0; }
+.legal-card ul {
+  margin: 6px 0 12px;
+  padding-left: 22px;
+  color: var(--ink-2);
+}
+.legal-card li {
+  margin-bottom: 5px;
+}
+.legal-card strong, .legal-card b {
+  color: var(--ink);
+}
+
+.info-box {
+  background: var(--gutter);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  margin-top: 10px;
+}
+.info-box p { margin: 0 0 6px; color: var(--ink); }
+.info-box p:last-child { margin-bottom: 0; }
+
+.service-block {
+  background: var(--raise);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 15px;
+  margin: 10px 0;
+}
+.service-block p:first-child { margin-bottom: 4px; color: var(--ink); }
+
+footer {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  background: var(--raise);
+  padding: 22px 18px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+footer a {
+  color: var(--ink-2);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+footer a:hover { color: var(--amber); }
+
+[data-device^="eink-"] *,
+[data-device^="eink-"] *::before,
+[data-device^="eink-"] *::after {
+  animation: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+[data-device="eink-6-bw"], [data-device="eink-10-bw"] {
+  --paper: #FFFFFF !important;
+  --card: #FFFFFF !important;
+  --raise: #FFFFFF !important;
+  --gutter: #FFFFFF !important;
+  --ink: #000000 !important;
+  --ink-2: #111111 !important;
+  --ink-3: #333333 !important;
+  --line: #000000 !important;
+  --line-2: #000000 !important;
+  --blue: #000000 !important;
+  --amber: #000000 !important;
+}
+[data-device="eink-6-bw"] body,
+[data-device="eink-10-bw"] body {
+  font-family: Georgia, 'Bookerly', serif !important;
+  font-size: 17px !important;
+}
+
+@media (max-width: 680px) {
+  .nav-links { display: none; }
+  .doc-hero { padding: 20px 18px; }
+  .legal-card { padding: 18px 16px; }
+}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="hd-in">
+    <a class="brand" href="./index.html">
+      <span class="brand-badge">AUZEF</span>
+      <span><i>YBS</i> Not &amp; Çalışma Portalı</span>
+    </a>
+    <div class="sp"></div>
+    <nav class="nav-links">
+      <a class="nav-link" href="./1.Sinif/index.html">1. Sınıf</a>
+      <a class="nav-link" href="./2.Sinif/index.html">2. Sınıf</a>
+      <a class="nav-link" href="./3.Sinif/index.html">3. Sınıf</a>
+      <a class="nav-link" href="./4.Sinif/index.html">4. Sınıf</a>
+    </nav>
+    <div class="header-actions">
+      <button aria-label="Cihaz Profili" class="btn-icon" id="device-btn" title="Cihaz / Ekran Modu"><span>💻</span></button>
+      <div class="device-menu" id="device-menu">
+        <div class="device-menu-head">Ekran &amp; Cihaz Profili</div>
+        <button class="device-opt" data-dev="auto"><span>🔄 Otomatik Algıla</span></button>
+        <button class="device-opt" data-dev="web"><span>💻 Masaüstü Web</span></button>
+        <button class="device-opt" data-dev="mobile"><span>📱 Akıllı Telefon</span></button>
+        <button class="device-opt" data-dev="eink-6-bw"><span>📖 6" E-Okuyucu (S/B)</span></button>
+        <button class="device-opt" data-dev="eink-6-color"><span>🎨 6" E-Okuyucu (Renkli)</span></button>
+        <button class="device-opt" data-dev="eink-10-bw"><span>📝 10.3" Tablet / S/B</span></button>
+      </div>
+      <button aria-label="Tema Değiştir" class="btn-icon" id="theme-btn" title="Tema Değiştir">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="back-row">
+    <a class="back-btn" href="./index.html">← Ana Portala Dön</a>
+  </div>
+
+  <div class="doc-hero">
+    <div class="doc-eyebrow">6698 SAYILI KİŞİSEL VERİLERİN KORUNMASI KANUNU</div>
+    <h1>KVKK AYDINLATMA METNİ</h1>
+    <p class="doc-subtitle">AUZEF YBS Ders Notları ve Çalışma Portalı</p>
+    <div class="doc-meta">
+      <span class="meta-pill ok">📅 Son güncelleme: 09.12.2026</span>
+      <span class="meta-pill">🛡️ Veri Sorumlusu: AUZEF YBS TOPLULUĞU</span>
+      <span class="meta-pill">✉️ auzefybsnotlari@gmail.com</span>
+    </div>
+  </div>
+
+  <nav class="toc-box" aria-label="İçindekiler">
+    <div class="toc-title">Bölümler</div>
+    <div class="toc-grid">
+      <a href="#m1">1. Veri Sorumlusu</a>
+      <a href="#m2">2. Kullanıcı Hesapları ve Kişisel Veri Toplama</a>
+      <a href="#m3">3. İşlenebilecek Veriler</a>
+      <a href="#m4">4. Harici Hizmetler ve Üçüncü Taraflar</a>
+      <a href="#m5">5. Kişisel Verilerin İşlenme Amaçları</a>
+      <a href="#m6">6. Hukuki Sebepler</a>
+      <a href="#m7">7. Veri Saklama Süresi</a>
+      <a href="#m8">8. Veri Güvenliği</a>
+      <a href="#m9">9. İlgili Kişilerin Hakları</a>
+      <a href="#m10">10. Başvuru ve İletişim</a>
+      <a href="#m11">11. Metin Güncellemeleri</a>
+    </div>
+  </nav>
+
+  <section class="legal-card" id="m1">
+    <h2>1. Veri Sorumlusu</h2>
+    <p>AUZEF YBS Ders Notları ve Çalışma Portalı (<a href="https://auzefybsnot.github.io" rel="noopener" target="_blank">https://auzefybsnot.github.io</a>), öğrencilerin ders materyallerine, çalışma içeriklerine ve interaktif eğitim araçlarına erişimini kolaylaştırmak amacıyla oluşturulmuş bağımsız bir eğitim destek platformudur.</p>
+    <p>Platform, İstanbul Üniversitesi veya AUZEF tarafından işletilen resmî bir internet sitesi değildir.</p>
+    <p>6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında platformun veri sorumlusu:</p>
+    <div class="info-box">
+      <p><strong>Veri sorumlusu:</strong> AUZEF YBS TOPLULUĞU</p>
+      <p><strong>İletişim:</strong> <a href="mailto:auzefybsnotlari@gmail.com">auzefybsnotlari@gmail.com</a></p>
+    </div>
+  </section>
+
+  <section class="legal-card" id="m2">
+    <h2>2. Kullanıcı Hesapları ve Kişisel Veri Toplama</h2>
+    <p>Platformda kullanıcı üyeliği, hesap oluşturma, kullanıcı adı ve parola sistemi bulunmamaktadır.</p>
+    <p>Platform kullanıcılarından ad, soyad, telefon numarası veya e-posta adresi talep edilmemektedir.</p>
+    <p>Kullanıcıların ders materyallerine ve çalışma araçlarına erişebilmesi için kişisel bilgilerini paylaşması gerekmez.</p>
+  </section>
+
+  <section class="legal-card" id="m3">
+    <h2>3. İşlenebilecek Veriler</h2>
+    <p>Platformun mevcut teknik yapısı kapsamında aşağıdaki veriler söz konusu olabilir:</p>
+
+    <h3>A. Teknik erişim verileri</h3>
+    <p>Platform GitHub Pages altyapısında barındırılmaktadır.</p>
+    <p>GitHub, Pages sitelerini ziyaret eden kullanıcıların IP adreslerini güvenlik amacıyla kaydedebilmektedir.</p>
+    <p>Bu kapsamda:</p>
+    <ul>
+      <li>IP adresi,</li>
+      <li>Erişim zamanı,</li>
+      <li>İstek ve bağlantıya ilişkin teknik bilgiler</li>
+    </ul>
+    <p>GitHub altyapısı tarafından işlenebilir.</p>
+    <p>Bu teknik kayıtlar platformun kendi kullanıcı veri tabanında tutulmamaktadır.</p>
+
+    <h3>B. Kullanıcı tercihleri</h3>
+    <p>Platform, kullanıcı deneyimini iyileştirmek amacıyla bazı tercihleri tarayıcının yerel depolama alanında (<code>localStorage</code>) saklar.</p>
+    <p>Bunlar:</p>
+    <ul>
+      <li>Açık/koyu tema tercihi,</li>
+      <li>Cihaz ve ekran profili tercihidir.</li>
+    </ul>
+
+    <h3>C. Eğitim ve çalışma ilerlemesi</h3>
+    <p>Bazı interaktif çalışma merkezlerinde:</p>
+    <ul>
+      <li>Çözülen sorular,</li>
+      <li>Doğru ve yanlış cevap durumları,</li>
+      <li>Çalışma ilerlemesi,</li>
+      <li>Deneme sonuçları</li>
+    </ul>
+    <p>kullanıcının kendi cihazındaki tarayıcı depolama alanında saklanabilir.</p>
+    <p>Bu bilgiler mevcut uygulama yapısında platformun sunucusuna veya merkezi bir kullanıcı veri tabanına gönderilmez.</p>
+    <p>Kullanıcılar tarayıcı ayarları üzerinden bu verileri silebilir. İlgili çalışma merkezlerinde sunulan sıfırlama seçenekleri de kullanılabilir.</p>
+  </section>
+
+  <section class="legal-card" id="m4">
+    <h2>4. Harici Hizmetler ve Üçüncü Taraflar</h2>
+    <p>Platformun çalışması sırasında aşağıdaki üçüncü taraf hizmetlerden yararlanılmaktadır.</p>
+
+    <div class="service-block">
+      <p><strong>GitHub Pages</strong></p>
+      <p>Web sitesinin barındırılması ve internet üzerinden erişilebilir olması için kullanılır. GitHub, ziyaretçilerin IP adreslerini güvenlik amacıyla kaydedebilir.</p>
+    </div>
+
+    <div class="service-block">
+      <p><strong>Google Fonts</strong></p>
+      <p>Web sitesinin yazı tiplerinin yüklenmesi amacıyla kullanılır. Tarayıcı, fontların yüklenmesi sırasında Google sunucularına istek gönderir. Bu isteklerde IP adresi ve tarayıcıya ilişkin teknik bilgiler karşı tarafa ulaşabilir.</p>
+      <p>Google Fonts'un kullanımı reklam veya kullanıcı profili oluşturma amacı taşımaz.</p>
+    </div>
+
+    <p>Bu hizmet sağlayıcıların kendi veri işleme faaliyetleri kendi gizlilik ve veri koruma politikalarına tabidir.</p>
+    <p>Yurt dışına veri aktarımı gerektiren faaliyetlerde KVKK'nın 9. maddesinde belirtilen şartlar ve uygun güvenceler ayrıca değerlendirilir.</p>
+  </section>
+
+  <section class="legal-card" id="m5">
+    <h2>5. Kişisel Verilerin İşlenme Amaçları</h2>
+    <p>Platform kapsamında gerçekleştirilen veri işleme faaliyetleri, ilgili oldukları ölçüde şu amaçlarla sınırlıdır:</p>
+    <ul>
+      <li>Web sitesinin çalışmasını sağlamak,</li>
+      <li>Kullanıcılara eğitim materyallerini sunmak,</li>
+      <li>Kullanıcı tercihlerini hatırlamak,</li>
+      <li>Çalışma ilerlemesini cihaz üzerinde muhafaza etmek,</li>
+      <li>Teknik sorunları tespit etmek,</li>
+      <li>Platformun güvenliğini ve bütünlüğünü korumak.</li>
+    </ul>
+    <p>Platform kullanıcı verilerini reklam, pazarlama veya ticari profilleme amacıyla kullanmaz.</p>
+  </section>
+
+  <section class="legal-card" id="m6">
+    <h2>6. Kişisel Verilerin İşlenmesinin Hukuki Sebepleri</h2>
+    <p>Kişisel verilerin işlenmesinde, ilgili faaliyetin niteliğine göre 6698 sayılı Kanun'un 5. maddesinde yer alan işleme şartları esas alınır.</p>
+    <p>Gerekli ve şartları oluşmuş durumlarda, veri sorumlusunun meşru menfaati için veri işlenmesinin zorunlu olması hukuki sebebinden yararlanılabilir.</p>
+    <p>Her veri işleme faaliyeti kendi amacı ve hukuki şartları kapsamında değerlendirilir.</p>
+  </section>
+
+  <section class="legal-card" id="m7">
+    <h2>7. Veri Saklama Süresi</h2>
+    <p>Platformun kendi bünyesinde merkezi bir kullanıcı veri tabanı bulunmamaktadır.</p>
+    <p>Tarayıcıda saklanan kullanıcı tercihleri ve çalışma ilerlemesi, kullanıcı tarafından silinene veya tarayıcı verileri temizlenene kadar cihazda kalabilir.</p>
+    <p>GitHub ve Google tarafından tutulan teknik kayıtların saklama süreleri ilgili hizmet sağlayıcıların kendi politikalarına tabidir.</p>
+  </section>
+
+  <section class="legal-card" id="m8">
+    <h2>8. Veri Güvenliği</h2>
+    <p>Platformda kullanıcı hesapları, parola bilgileri veya merkezi kullanıcı profilleri tutulmamaktadır.</p>
+    <p>Kullanıcıların çalışma ilerlemesi ve tercihleri mümkün olduğunca kendi cihazlarında saklanmaktadır.</p>
+    <p>Platformun güvenliğini korumak amacıyla kaynak kodlarının ve kullanılan harici bağlantıların düzenli olarak gözden geçirilmesi hedeflenmektedir.</p>
+  </section>
+
+  <section class="legal-card" id="m9">
+    <h2>9. İlgili Kişilerin Hakları</h2>
+    <p>6698 sayılı KVKK'nın 11. maddesi kapsamında ilgili kişiler:</p>
+    <ul>
+      <li>Kişisel verilerinin işlenip işlenmediğini öğrenebilir.</li>
+      <li>İşlenmişse bilgi talep edebilir.</li>
+      <li>İşlenme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenebilir.</li>
+      <li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri öğrenebilir.</li>
+      <li>Eksik veya yanlış işlenmiş verilerin düzeltilmesini isteyebilir.</li>
+      <li>Kanunda öngörülen şartlar çerçevesinde verilerin silinmesini veya yok edilmesini isteyebilir.</li>
+      <li>Düzeltme ve silme işlemlerinin aktarılan üçüncü kişilere bildirilmesini isteyebilir.</li>
+      <li>Münhasıran otomatik sistemlerle analiz edilmesi sonucunda aleyhlerine bir durum ortaya çıkmasına itiraz edebilir.</li>
+      <li>Kanuna aykırı veri işlenmesi nedeniyle zarara uğramaları hâlinde zararın giderilmesini talep edebilir.</li>
+    </ul>
+  </section>
+
+  <section class="legal-card" id="m10">
+    <h2>10. Başvuru ve İletişim</h2>
+    <p>KVKK kapsamındaki taleplerinizi aşağıdaki iletişim adresi üzerinden veri sorumlusuna iletebilirsiniz.</p>
+    <div class="info-box">
+      <p><strong>E-posta:</strong> <a href="mailto:auzefybsnotlari@gmail.com">auzefybsnotlari@gmail.com</a></p>
+    </div>
+    <p style="margin-top:12px;">Başvurular, 6698 sayılı Kanun'un 13. maddesi ve ilgili mevzuatta belirtilen usul ve esaslar çerçevesinde değerlendirilir.</p>
+  </section>
+
+  <section class="legal-card" id="m11">
+    <h2>11. Metin Güncellemeleri</h2>
+    <p>Platformun teknik altyapısında, veri işleme faaliyetlerinde veya ilgili mevzuatta değişiklik olması durumunda bu aydınlatma metni güncellenebilir.</p>
+    <p>Güncel metin platform üzerinden yayımlanır.</p>
+  </section>
+</main>
+
+<footer>
+  <div style="max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+    <div><strong>AUZEF YBS Ders Portalı</strong> — İstanbul Üniversitesi Açık ve Uzaktan Eğitim Fakültesi</div>
+    <div><a href="./index.html">Ana Portal</a> • <a href="./kvkk.html">KVKK Aydınlatma Metni</a> • <a href="https://ebs.istanbul.edu.tr/home/dersprogram/?id=15374&amp;yil=2026" rel="noopener" target="_blank">İÜ EBS</a></div>
+  </div>
+</footer>
+
+<script>
+const DEVICE_PROFILES = {
+  'web': { icon: '💻', name: 'Masaüstü Web' },
+  'mobile': { icon: '📱', name: 'Akıllı Telefon' },
+  'eink-6-bw': { icon: '📖', name: '6" E-Okuyucu (S/B)' },
+  'eink-6-color': { icon: '🎨', name: '6" E-Okuyucu (Renkli)' },
+  'eink-10-bw': { icon: '📝', name: '10.3" Tablet / S/B' }
+};
+function applyDeviceProfile(key) {
+  const effective = (key === 'auto' || !DEVICE_PROFILES[key]) ? (window.innerWidth <= 680 ? 'mobile' : 'web') : key;
+  document.documentElement.setAttribute('data-device', effective);
+  const btn = document.getElementById('device-btn');
+  const p = DEVICE_PROFILES[effective] || DEVICE_PROFILES.web;
+  if (btn) { btn.innerHTML = '<span>' + p.icon + '</span>'; btn.title = 'Görünüm: ' + p.name; }
+  document.querySelectorAll('.device-opt').forEach(o => {
+    let saved = null;
+    try { saved = localStorage.getItem('auzef_device_profile'); } catch(e) {}
+    const k = o.getAttribute('data-dev');
+    o.classList.toggle('active', k === (saved || 'auto'));
+  });
+}
+function initThemeAndDevice() {
+  const tb = document.getElementById('theme-btn');
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    if (tb) tb.textContent = t === 'dark' ? '☀️' : '🌙';
+    try { localStorage.setItem('auzef_theme', t); localStorage.setItem('gi_ders_t', t); } catch(e) {}
+  }
+  let savedTh = 'light';
+  try { savedTh = localStorage.getItem('auzef_theme') || localStorage.getItem('gi_ders_t') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch(e) {}
+  setTheme(savedTh);
+  if (tb) tb.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+  const db = document.getElementById('device-btn');
+  const dm = document.getElementById('device-menu');
+  if (db && dm) {
+    db.addEventListener('click', (e) => { e.stopPropagation(); dm.classList.toggle('open'); });
+    document.addEventListener('click', (e) => { if (!dm.contains(e.target) && e.target !== db) dm.classList.remove('open'); });
+    document.querySelectorAll('.device-opt').forEach(o => o.addEventListener('click', () => {
+      const k = o.getAttribute('data-dev');
+      try { localStorage.setItem('auzef_device_profile', k); } catch(e) {}
+      applyDeviceProfile(k);
+      dm.classList.remove('open');
+    }));
+  }
+  let savedDev = 'auto';
+  try { savedDev = localStorage.getItem('auzef_device_profile') || 'auto'; } catch(e) {}
+  applyDeviceProfile(savedDev);
+}
+document.addEventListener('DOMContentLoaded', initThemeAndDevice);
+</script>
+</body>
+</html>
